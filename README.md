@@ -21,9 +21,23 @@ moves and the direction relative to its own movement:
 A panel always moves itself. A move is only legal if **every** affected pin stays
 within 1–7, mirroring the rigid in-game mechanism.
 
-## Input format
+## Building a lock (web UI)
 
-One panel per line, numbered by line order. Two styles are accepted:
+The app is a click-to-build editor — no typing required:
+
+- **+ Add panel / Remove** to match your lock's size.
+- **Start position** — click a hole to place each panel's pin. Holes run
+  left → right as in-game; the ringed middle hole is the goal.
+- **Drags these panels** — click a panel chip to cycle it through
+  *together* → *opposite* → off.
+
+The solution recomputes automatically on every edit. A read-only **Text
+equivalent** is shown for sharing/debugging.
+
+## Text format (engine)
+
+The underlying engine also accepts a text description (one panel per line,
+numbered by order). Useful for tests or scripting:
 
 ```
 # Compact
@@ -44,7 +58,7 @@ Panel 5, starting at 5, moves -4
 ```
 
 - First number = the panel's **start position** (1–7).
-- Remaining signed numbers = **couplings** to other panels.
+- Remaining signed numbers = **couplings** to other panels (`+` together, `-` opposite).
 - Lines starting with `#` are comments.
 
 ### Direction convention

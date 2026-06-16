@@ -12,45 +12,54 @@
     <header>
       <h1>Gothic&nbsp;1 Lockpicking Solver</h1>
       <p class="sub">
-        Describe the lock's panels and get the exact sequence of moves to centre
-        every pin (position&nbsp;4).
+        Build your lock below — set each pin's starting hole and mark which panels
+        it drags along — and get the exact moves to centre every pin.
       </p>
     </header>
 
     <section class="grid">
       <div class="col">
-        <label class="field-label" for="input">Puzzle description</label>
-        <textarea id="input" spellcheck="false" rows="8"></textarea>
+        <div class="col-head">
+          <h2 class="col-title">Lock layout</h2>
+          <div class="head-actions">
+            <button id="example" class="ghost small">Load example</button>
+            <button id="reset" class="ghost small">Clear</button>
+          </div>
+        </div>
 
-        <details class="help">
-          <summary>Format &amp; rules</summary>
+        <details class="help" id="how">
+          <summary>How to build a lock</summary>
           <div class="help-body">
-            <p>One panel per line, numbered by order (1 = nearest). Two styles work:</p>
-            <pre>Compact:  7: -4 +5
-Verbose:  Panel 1, starting at 7, moves -4 and 5</pre>
             <ul>
-              <li>The first number is the panel's <b>start position</b> (1–7).</li>
-              <li>The rest are <b>couplings</b> — other panels this one drags along.
-                <code>+n</code> moves panel <i>n</i> the <b>same</b> way (together);
-                <code>-n</code> moves it the <b>opposite</b> way.</li>
-              <li>A panel always moves itself; don't list it in its own couplings.</li>
-              <li>Lines starting with <code>#</code> are comments.</li>
+              <li><b>Start position</b> — click a hole to place that panel's pin.
+                Holes run <b>left → right</b> as in-game; the ringed middle hole is
+                the goal (centre).</li>
+              <li><b>Drags these panels</b> — click a panel chip to cycle it through
+                <span class="tag together">together</span>
+                <span class="tag opposite">opposite</span> off. "Together" moves the
+                same way as this panel; "opposite" the other way.</li>
+              <li>Use <b>+ Add panel</b> / <b>Remove</b> to match your lock's size.</li>
             </ul>
-            <p class="muted">
-              Convention: position&nbsp;1 = fully right, 7 = fully left, 4 = centred.
-              "Right" moves a pin toward 1. If your game's left/right feel flipped,
-              tick <b>Invert left/right</b> below.
-            </p>
+            <p class="muted">The solution updates automatically as you edit.</p>
           </div>
         </details>
 
+        <div id="builder" class="builder"></div>
+
+        <button id="add" class="ghost add-btn">+ Add panel</button>
+
         <div class="controls">
-          <button id="solve" class="primary">Solve</button>
-          <button id="example" class="ghost">Load example</button>
           <label class="checkbox">
-            <input type="checkbox" id="invert" /> Invert left/right
+            <input type="checkbox" id="invert" /> Invert left/right labels
           </label>
         </div>
+
+        <details class="help" id="text-out">
+          <summary>Text equivalent</summary>
+          <div class="help-body">
+            <pre id="text-pre" class="text-pre"></pre>
+          </div>
+        </details>
 
         <div id="error" class="error" hidden></div>
       </div>
@@ -69,7 +78,7 @@ Verbose:  Panel 1, starting at 7, moves -4 and 5</pre>
     <footer>
       <p>
         Open-source &amp; runs entirely in your browser.
-        <a href="https://github.com/" id="repo-link" target="_blank" rel="noopener">View source</a>
+        <a href="https://github.com/mdanka/gothic-1-remake-lockpicker" target="_blank" rel="noopener">View source</a>
       </p>
     </footer>
   </main>
