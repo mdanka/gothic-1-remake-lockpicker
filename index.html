@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gothic 1 Lockpicking Solver</title>
+  <meta name="description" content="Solver for the coupled-panel lockpicking puzzles in Gothic 1." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <h1>Gothic&nbsp;1 Lockpicking Solver</h1>
+      <p class="sub">
+        Describe the lock's panels and get the exact sequence of moves to centre
+        every pin (position&nbsp;4).
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="col">
+        <label class="field-label" for="input">Puzzle description</label>
+        <textarea id="input" spellcheck="false" rows="8"></textarea>
+
+        <details class="help">
+          <summary>Format &amp; rules</summary>
+          <div class="help-body">
+            <p>One panel per line, numbered by order (1 = nearest). Two styles work:</p>
+            <pre>Compact:  7: -4 +5
+Verbose:  Panel 1, starting at 7, moves -4 and 5</pre>
+            <ul>
+              <li>The first number is the panel's <b>start position</b> (1–7).</li>
+              <li>The rest are <b>couplings</b> — other panels this one drags along.
+                <code>+n</code> moves panel <i>n</i> the <b>same</b> way (together);
+                <code>-n</code> moves it the <b>opposite</b> way.</li>
+              <li>A panel always moves itself; don't list it in its own couplings.</li>
+              <li>Lines starting with <code>#</code> are comments.</li>
+            </ul>
+            <p class="muted">
+              Convention: position&nbsp;1 = fully right, 7 = fully left, 4 = centred.
+              "Right" moves a pin toward 1. If your game's left/right feel flipped,
+              tick <b>Invert left/right</b> below.
+            </p>
+          </div>
+        </details>
+
+        <div class="controls">
+          <button id="solve" class="primary">Solve</button>
+          <button id="example" class="ghost">Load example</button>
+          <label class="checkbox">
+            <input type="checkbox" id="invert" /> Invert left/right
+          </label>
+        </div>
+
+        <div id="error" class="error" hidden></div>
+      </div>
+
+      <div class="col">
+        <div id="summary" class="summary" hidden></div>
+        <ol id="moves" class="moves"></ol>
+      </div>
+    </section>
+
+    <section id="board-section" class="board-section" hidden>
+      <h2>Step-by-step</h2>
+      <div id="board" class="board"></div>
+    </section>
+
+    <footer>
+      <p>
+        Open-source &amp; runs entirely in your browser.
+        <a href="https://github.com/" id="repo-link" target="_blank" rel="noopener">View source</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="solver.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
